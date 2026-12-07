@@ -26,3 +26,16 @@ The runtime demo uses simple generated colored shapes so the gameplay code can b
 
 ## Phone-only limitation
 Unity Editor is a desktop application. A GitHub repository can hold the project source, but an Android phone alone cannot run the Unity Editor or produce a verified APK using this repository. A supported cloud build runner or a computer with Unity and Android modules is required.
+
+## Optional GitHub Actions cloud build
+
+A manual/automatic GitHub Actions workflow is included at `.github/workflows/build-android.yml`.
+
+Before it can build:
+1. Obtain a Unity license file using Unity's current GameCI activation guide.
+2. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
+3. Add a repository secret named `UNITY_LICENSE` containing the complete license file text.
+4. Open **Actions → Build Android APK → Run workflow**.
+5. When the run succeeds, download the `SHADOWS-OF-ELDORIA-Android-APK` artifact from that run.
+
+The workflow does not bypass Unity licensing. Without a valid `UNITY_LICENSE` secret, the cloud build will fail before compiling the game. Do not publish the license file or put it in the repository.
