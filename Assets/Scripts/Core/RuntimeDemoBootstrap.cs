@@ -126,7 +126,9 @@ public class RuntimeDemoBootstrap : MonoBehaviour
         CreateButton(canvas.transform, "JUMP", new Vector2(0.78f, 0.36f), () => player.Jump());
         CreateButton(canvas.transform, "DODGE", new Vector2(0.91f, 0.43f), () => player.Dodge());
         CreateButton(canvas.transform, "SAVE", new Vector2(0.93f, 0.9f), () => GetComponent<SaveSystem>()?.SaveGame());
-        gameObject.AddComponent<SaveSystem>();
+        CreateButton(canvas.transform, "LOAD", new Vector2(0.82f, 0.9f), () => GetComponent<SaveSystem>()?.LoadGameAndApply());
+        SaveSystem saveSystem = gameObject.AddComponent<SaveSystem>();
+        if (saveSystem.HasSave()) saveSystem.LoadGameAndApply();
     }
 
     private GameObject MakeUIElement(string objectName, Transform parent, Vector2 anchoredPosition, Vector2 size, Vector2 anchor)
