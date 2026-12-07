@@ -32,10 +32,17 @@ Unity Editor is a desktop application. A GitHub repository can hold the project 
 A manual/automatic GitHub Actions workflow is included at `.github/workflows/build-android.yml`.
 
 Before it can build:
-1. Obtain a Unity license file using Unity's current GameCI activation guide.
-2. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
-3. Add a repository secret named `UNITY_LICENSE` containing the complete license file text.
-4. Open **Actions → Build Android APK → Run workflow**.
-5. When the run succeeds, download the `SHADOWS-OF-ELDORIA-Android-APK` artifact from that run.
+For a **Unity Personal** license:
+1. On a computer with Unity Hub, sign in to the Unity account and open **Unity Hub → Preferences → Licenses**.
+2. Use **Add → Get a free Personal license** and complete activation. Make sure Unity creates the `.ulf` license file.
+3. In GitHub, open this repository's **Settings → Secrets and variables → Actions**.
+4. Add these repository secrets:
+   - `UNITY_LICENSE` — the complete contents of the `.ulf` license file.
+   - `UNITY_EMAIL` — the email address for the Unity account.
+   - `UNITY_PASSWORD` — the Unity account password.
+5. Open **Actions → Build Android APK → Run workflow**.
+6. When the run succeeds, download the `SHADOWS-OF-ELDORIA-Android-APK` artifact from that run.
 
-The workflow does not bypass Unity licensing. Without a valid `UNITY_LICENSE` secret, the cloud build will fail before compiling the game. Do not publish the license file or put it in the repository.
+For a **Unity Pro/Plus** license, add `UNITY_EMAIL`, `UNITY_PASSWORD`, and `UNITY_SERIAL` (the serial key) instead. Do not share these values in chat or commit them to the repository.
+
+The workflow cannot bypass Unity licensing. Without the appropriate private GitHub secrets, the cloud build will stop before compiling the game. GameCI's current instructions are at https://game.ci/docs/github/activation/. Do not publish the license file or put it in the repository.
