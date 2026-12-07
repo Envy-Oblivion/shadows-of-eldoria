@@ -36,7 +36,7 @@ public class CraftingSystem : MonoBehaviour
         foreach (RecipeIngredient ingredient in recipe.ingredients)
             if (ingredient == null || inventory.CountItem(ingredient.itemId) < ingredient.amount) return false;
 
-        return true;
+        return inventory.CanAddItem(recipe.resultItemId);
     }
 
     public bool Craft(string recipeId)
