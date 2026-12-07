@@ -54,5 +54,24 @@ public class SaveSystem : MonoBehaviour
         catch (Exception e) { Debug.LogError("Load failed: " + e.Message); return null; }
     }
 
+    public void LoadGameAndApply()
+    {
+        GameSaveData data = LoadGame();
+        if (data == null) return;
+
+        ExperienceSystem xp = FindObjectOfType<ExperienceSystem>();
+        PlayerHealth health = FindObjectOfType<PlayerHealth>();
+        InventorySystem inventory = FindObjectOfType<InventorySystem>();
+        QuestSystem quests = FindObjectOfType<QuestSystem>();
+
+        if (xp != null) xp.RestoreProgress(data.playerLevel, data.playerXp);
+        if (health != null) health.RestoreHealth(data.playerHealth);
+        if (inventory != null) inventory.Restore(data.inventory);
+        if (quests != null) quests.Restore(data.quests);
+
+        if (health != null)
+            health.transform.position = new Vector3(data.playerX, data.playerY, health.transform.position.z);
+    }
+
     public bool HasSave() => File.Exists(SavePath);
 }
