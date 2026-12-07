@@ -18,6 +18,12 @@ public class InventorySystem : MonoBehaviour
 
     public IReadOnlyList<InventoryStack> Items => items;
 
+    public bool CanAddItem(string itemId)
+    {
+        if (string.IsNullOrWhiteSpace(itemId)) return false;
+        return items.Exists(x => x.itemId == itemId) || items.Count < capacity;
+    }
+
     public bool AddItem(string itemId, int amount = 1)
     {
         if (string.IsNullOrWhiteSpace(itemId) || amount <= 0) return false;
