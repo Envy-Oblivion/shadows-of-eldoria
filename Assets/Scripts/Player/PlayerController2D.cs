@@ -17,6 +17,7 @@ public class PlayerController2D : MonoBehaviour
     private bool jumpQueued;
     private bool dodgeQueued;
     private bool facingRight = true;
+    private bool touchInputActive;
 
     public bool IsGrounded { get; private set; }
 
@@ -28,7 +29,7 @@ public class PlayerController2D : MonoBehaviour
     private void Update()
     {
         float keyboard = Input.GetAxisRaw("Horizontal");
-        if (Mathf.Abs(keyboard) > 0.01f) moveInput = keyboard;
+        if (!touchInputActive) moveInput = keyboard;
 
         if (Input.GetButtonDown("Jump")) jumpQueued = true;
         if (Input.GetKeyDown(KeyCode.LeftShift)) dodgeQueued = true;
@@ -61,7 +62,11 @@ public class PlayerController2D : MonoBehaviour
         dodgeQueued = false;
     }
 
-    public void SetMoveInput(float value) => moveInput = Mathf.Clamp(value, -1f, 1f);
+    public void SetMoveInput(float value)
+    {
+        moveInput = Mathf.Clamp(value, -1f, 1f);
+        touchInputActive = Mathf.Abs(moveInput) > 0.01f;
+    }
     public void Jump() => jumpQueued = true;
     public void Dodge() => dodgeQueued = true;
 
