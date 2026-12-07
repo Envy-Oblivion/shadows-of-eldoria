@@ -38,6 +38,13 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void RestoreHealth(int value)
+    {
+        CurrentHealth = Mathf.Clamp(value, 1, maxHealth);
+        invulnerabilityTimer = 0f;
+        onHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
     public void Heal(int amount)
     {
         if (amount <= 0 || CurrentHealth <= 0) return;
