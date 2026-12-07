@@ -37,6 +37,11 @@ public class QuestSystem : MonoBehaviour
         }
     }
 
+    public void Restore(List<QuestProgress> savedQuests)
+    {
+        quests = savedQuests ?? new List<QuestProgress>();
+    }
+
     public bool IsCompleted(string questId)
     {
         QuestProgress quest = quests.Find(q => q.questId == questId);
